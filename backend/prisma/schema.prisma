@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  SUPERVISOR
+  ANALISTA
+}
+
+enum Sexo {
+  M
+  F
+}
+
+enum EstadoUsuario {
+  ACTIVO
+  SUSPENDIDO
+  RETIRADO
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  nroDocumento String        @unique @map("nro_documento") @db.VarChar(20)
+  //username     String        @unique @db.VarChar(50)
+  email        String        @unique @db.VarChar(120)
+  fullName     String        @map("full_name") @db.VarChar(150)
+  telefono     String?       @db.VarChar(9)
+  direccion    String?       @db.VarChar(250)
+  sexo         Sexo?
+  fechaNac     DateTime?     @map("fecha_nac") @db.Date
+  passwordHash String        @map("password_hash")
+  role         Role          @default(ANALISTA)
+  estado       EstadoUsuario @default(ACTIVO)
+  failedAttempts     Int           @default(0) @map("failed_attempts")
+  lockedUntil        DateTime?     @map("locked_until")
+  mustChangePassword Boolean       @default(true) @map("must_change_password")
+  lastLogin    DateTime?     @map("last_login")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+  deletedAt    DateTime?     @map("deleted_at")
+
+  carteras           UserCartera[]
+
+  @@map("users")
+}
+
+model UserCartera {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  carteraId Int      @map("cartera_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, carteraId])
+  @@map("user_carteras")
+}
