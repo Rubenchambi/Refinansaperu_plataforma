@@ -38,6 +38,12 @@ const routes: RouteRecordRaw[] = [
         name: 'score-telefonos',
         component: () => import('../../modules/score-telefonos/views/ScoreTelefonosView.vue'),
       },
+      {
+        path: 'recaudacion',
+        name: 'recaudacion',
+        component: () => import('../../modules/recaudacion/views/RecaudacionView.vue'),
+      },
+
 
     ],
   },

@@ -6,7 +6,7 @@ import { errorHandler } from './shared/middlewares/error.middleware';
 import authRoutes from './modules/auth/auth.routes';
 import userRoutes from './modules/users/user.routes';
 import scoreTelefonoRoutes from './modules/score-telefonos/score-telefono.routes';
-
+import { recaudacionRoutes } from './modules/recaudacion/recaudacion.routes';
 const app = express();
 
 app.use(helmet());
@@ -27,7 +27,7 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/score-telefonos', scoreTelefonoRoutes);
-
+app.use('/api/recaudacion', recaudacionRoutes);
 app.use(errorHandler);
 
 export default app;

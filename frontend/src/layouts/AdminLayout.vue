@@ -3,6 +3,7 @@ import {
   HomeIcon,
   UsersIcon,
   ArrowRightOnRectangleIcon,
+  BanknotesIcon,
   PhoneArrowUpRightIcon,
   ShieldCheckIcon,
 } from '@heroicons/vue/24/outline';
@@ -72,6 +73,20 @@ const isActive = (path: string) => route.path.startsWith(path);
             <PhoneArrowUpRightIcon class="w-5 h-5" />
             <span>Score de Teléfonos</span>
           </RouterLink>
+
+          <RouterLink
+            to="/recaudacion"
+            class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors"
+            :class="
+              isActive('/recaudacion')
+                ? 'bg-pastel-sky text-pastel-skyText font-semibold'
+                : 'text-slate-600 hover:bg-slate-50'
+            "
+          >
+            <BanknotesIcon class="w-5 h-5" />
+            <span>Control Recaudación</span>
+          </RouterLink>
+
 
         </nav>
       </div>
