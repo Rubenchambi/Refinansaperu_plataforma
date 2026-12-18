@@ -49,14 +49,14 @@ export const scoreTelefonoExport = {
     ];
 
     const headerRow = sheet.getRow(1);
-    headerRow.font = { bold: true, color: { argb: 'FF0F172A' }, size: 10 };
+    headerRow.font = { bold: true, color: { argb: 'FFF5F50C' }, size: 9 };
     headerRow.fill = {
       type: 'pattern',
       pattern: 'solid',
-      fgColor: { argb: 'FFE0F2FE' },
+      fgColor: { argb: 'FF122299' },
     };
     headerRow.alignment = { vertical: 'middle', horizontal: 'center' };
-    headerRow.height = 24;
+    headerRow.height = 15;
 
     sheet.getColumn('nro_documento').numFmt = '@';
     sheet.getColumn('telefono').numFmt = '@';
